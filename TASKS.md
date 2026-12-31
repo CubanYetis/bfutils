@@ -2,7 +2,7 @@
 
 Done from top to bottom, one PR each.
 
-- [ ] true: src/true.bf does nothing, successfully
+- [x] true: src/true.bf does nothing, successfully
 - [ ] cat: src/cat.bf copies stdin to stdout
 - [ ] wc-l: src/wc-l.bf prints the number of newlines in stdin, like wc -l
 - [ ] wc-c: src/wc-c.bf prints the number of bytes in stdin, like wc -c
