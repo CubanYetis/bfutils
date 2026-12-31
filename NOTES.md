@@ -14,4 +14,5 @@
 - wc-l attempt 6: Bash was denied (don't-ask mode) for python3/make and even a plain echo. Nothing was run; src/wc-l.bf is still missing. Needs python3 and make allowed in Bash.
 - wc-l attempt 7: the first read-only Bash call worked, but `python3 tools/gen_wc_l.py > src/wc-l.bf && make check` and a later echo were denied (don't-ask mode). Nothing run; src/wc-l.bf still missing. Needs python3 and make allowed.
 - wc-l attempt 8: the first Bash call (`python3 tools/gen_wc_l.py > src/wc-l.bf && make check TASK=wc-l`) was denied (don't-ask mode). Nothing run; src/wc-l.bf still missing. Needs python3 and make allowed in Bash.
+- wc-l attempt 9: python3/make in Bash denied again (don't-ask mode). Nothing run; src/wc-l.bf still missing. Needs python3 and make allowed.
 - TASKS.md is not ours to edit (changes are discarded); the cat tick was reverted.
