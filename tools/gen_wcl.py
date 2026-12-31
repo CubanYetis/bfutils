@@ -10,11 +10,17 @@ the right of the top digit, so a carry out of the top digit makes a new one.
 L = lambda n: "<" * n
 R = lambda n: ">" * n
 
-out = "wc l counts newlines in standard input\n"
+import sys
+BYTES = sys.argv[1:] == ["c"]   # argument c: count every byte (wc-c)
+out = ("wc c counts bytes in standard input\n" if BYTES
+       else "wc l counts newlines in standard input\n")
 out += R(4) + "+" + L(4) + "\n"                    # digit 0 exists
 out += ",["
-out += R(7) + "+" + L(7) + "-" * 10                # c0 = 1 if byte is newline
-out += "[" + R(7) + "-" + L(7) + "[-]]"
+if BYTES:
+    out += "[-]" + R(7) + "+" + L(7)                # c0 = 1 for every byte
+else:
+    out += R(7) + "+" + L(7) + "-" * 10            # c0 = 1 if byte is newline
+    out += "[" + R(7) + "-" + L(7) + "[-]]"
 out += R(7)
 # increment loop, pointer on c_j holding 1 when a carry arrives
 out += "[-" + L(3) + "[-]+" + R(3)                 # digit j exists
