@@ -28,6 +28,9 @@ ORACLES = {
     "wc-c": ["wc", "-c"],
     "wc-w": ["wc", "-w"],
     "wc": ["wc"],
+    "base64": ["base64"],
+    "uniq": ["uniq"],
+    "md5sum": ["md5sum"],
 }
 
 SEED = 20261224
@@ -64,6 +67,24 @@ def make_cases():
         ("Brainfuck", b"+[>,.<-]\n"),
     ]
 
+    # Neighbouring lines which are the same, or nearly.
+    long = b"x" * 300
+    cases += [
+        ("repeated lines", b"a\na\na\nb\nb\na\n"),
+        ("repeated last line, no trailing newline", b"a\nb\nb"),
+        ("repeated blank lines", b"\n\na\n\n\n\nb\n\n"),
+        ("lines that start the same", b"ab\nabc\nab\na\nab\n"),
+        ("lines that end the same", b"xab\nab\nb\nyb\n"),
+        ("lines that differ by one", b"abc\nabd\nbbd\nbcd\n"),
+        ("lines that differ only in case or spaces", b"a\nA\na \n a\na\ta\na a\n"),
+        ("long lines, the last byte different", long + b"a\n" + long + b"b\n" + long + b"b\n"),
+        ("lines 256 bytes different in length", b"\n" + b"x" * 256 + b"\n\n" + b"x" * 512 + b"\n"),
+    ]
+
+    # Where base64 pads or starts a new line, and where MD5 needs another block.
+    for n in 1, 2, 3, 4, 55, 56, 57, 58, 63, 64, 65, 114, 115, 119, 120, 128:
+        cases.append((f"{n} different bytes", bytes(range(33, 33 + n))))
+
     # Where the decimal output gets a digit longer.
     for n in 9, 10, 99, 100, 999, 1000, 9999, 10000, 99999, 100000:
         cases.append((f"{n} one-letter lines", b"a\n" * n))
@@ -89,6 +110,9 @@ def make_cases():
     for i in range(1, 4):
         cases.append((f"random bytes {i}",
                       bytes(rng.randrange(1, 256) for _ in range(rng.randrange(300, 9000)))))
+    lines = [mixture(rng.randrange(0, 4), 80, 10, 0, 10) + b"\n" for _ in range(12)]
+    cases.append(("random lines with a lot of repeats",
+                  b"".join(rng.choice(lines) * rng.randrange(1, 4) for _ in range(rng.randrange(300, 900)))))
     cases.append(("big random text", mixture(rng.randrange(140000, 200000), 80, 5, 10, 5)))
     cases.append(("big random text, mostly short words",
                   mixture(rng.randrange(300000, 400000), 50, 5, 40, 5)))
