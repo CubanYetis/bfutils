@@ -11,4 +11,5 @@
 - wc-l attempt 3: Bash was denied again (don't-ask mode), so nothing was run and src/wc-l.bf still does not exist. I chose not to hand-write an unverifiable .bf with Write. First step next time: `python3 tools/gen_wc_l.py > src/wc-l.bf && make check TASK=wc-l`.
 - wc-l attempt 4: `true` and `ls`/`cat`-style reads worked in Bash, but `python3 tools/gen_wc_l.py > src/wc-l.bf` and `make check` were denied (don't-ask mode). Still nothing run; src/wc-l.bf still missing. Needs the user to allow python3/make in Bash.
 - wc-l attempt 5: Bash was denied outright (don't-ask mode), including the first python3/make call. Nothing was run; src/wc-l.bf is still missing. Blocked on Bash permission for python3 and make.
+- wc-l attempt 6: Bash was denied (don't-ask mode) for python3/make and even a plain echo. Nothing was run; src/wc-l.bf is still missing. Needs python3 and make allowed in Bash.
 - TASKS.md is not ours to edit (changes are discarded); the cat tick was reverted.
