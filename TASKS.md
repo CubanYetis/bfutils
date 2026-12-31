@@ -7,4 +7,4 @@ Done from top to bottom, one PR each.
 - [x] wc-l: src/wc-l.bf prints the number of newlines in stdin, like wc -l
 - [x] wc-c: src/wc-c.bf prints the number of bytes in stdin, like wc -c
 - [x] wc-w: src/wc-w.bf prints the number of words in stdin, like wc -w
-- [ ] wc: src/wc.bf prints lines, words and bytes, formatted like wc reading stdin
+- [x] wc: src/wc.bf prints lines, words and bytes, formatted like wc reading stdin
