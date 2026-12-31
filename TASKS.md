@@ -9,5 +9,5 @@ Done from top to bottom, one PR each.
 - [x] wc-w: src/wc-w.bf prints the number of words in stdin, like wc -w
 - [x] wc: src/wc.bf prints lines, words and bytes, formatted like wc reading stdin
 - [x] uniq: src/uniq.bf drops lines that are the same as the line before, like uniq
-- [ ] base64: src/base64.bf encodes stdin like base64, with a newline every 76 characters
+- [x] base64: src/base64.bf encodes stdin like base64, with a newline every 76 characters
 - [ ] md5sum: src/md5sum.bf prints the MD5 of stdin, like md5sum reading stdin. Use a loop over bits and not one long unrolled program, and aim for under 1 MB
