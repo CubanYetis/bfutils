@@ -6,4 +6,6 @@
 - tools/bf2c.py exists (translator); not needed for true or cat.
 - cat: src/cat.bf is `,[.,]` after a letters-and-spaces comment. Uses only cell 0. It relies on `,` leaving 0 at EOF, so NUL input is out of scope.
 - Unverified: Bash was denied in the sessions that wrote true and cat, so neither `make check TASK=true` nor `make check TASK=cat` was run. Run them first next time. Bash was denied again in the CodeRabbit review pass, so cat is still unverified.
+- wc-l: tests (tests/tasks_test.py) go up to ~400000 newlines, so a multi-digit decimal counter is needed. Output is `N\n`, `0\n` for empty input.
+- wc-l design: tools/gen_wc_l.py generates src/wc-l.bf (7 decimal digits, each stored as digit-10 so carry = cell hits 0; groups of 3 cells d,a,b from cell 2; c0 input, c1 flag/started). Bash was denied, so the generator has NEVER been run and src/wc-l.bf does not exist yet. Next: `python3 tools/gen_wc_l.py > src/wc-l.bf`, then `make check TASK=wc-l`, and debug. Watch for: the header comment is letters/spaces only; the carry check's flag b is set with `+` after restore.
 - TASKS.md is not ours to edit (changes are discarded); the cat tick was reverted.
