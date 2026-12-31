@@ -155,13 +155,13 @@ static void run(const struct instruction *program, const struct position *where,
 {
     uint8_t *tape = allocate(TAPE_CELLS, 1);
     uint32_t cell = 0, pc = 0;
-    uint64_t steps_left = step_limit + 1;   /* reaching END is free */
+    uint64_t steps_left = step_limit;
     int c;
 
     for (;; pc++) {
         const struct instruction *now = &program[pc];
 
-        if (steps_left-- == 0)
+        if (steps_left-- == 0 && now->op != END)   /* reaching END is free */
             die("line %u column %u: gave up after %llu steps",
                 where[pc].line, where[pc].column, (unsigned long long)step_limit);
 

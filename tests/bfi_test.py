@@ -86,10 +86,14 @@ def main():
     got = run(b"+.", b"", "-s", "1")
     check("just past the step limit", got[0] == 1 and b"gave up" in got[2], got)
 
+    # Adding one to the limit to allow for the end of the program would wrap to 0.
+    got = run(b"", b"", "-s", str(2**64 - 1))
+    check("the biggest step limit", got == (0, b"", b""), got)
+
     got = subprocess.run([BFI, "/nonexistent.bf"], capture_output=True)
     check("missing file", got.returncode == 1 and got.stderr, got)
 
-    total = len(WORKS) + len(FAILS) + 3
+    total = len(WORKS) + len(FAILS) + 4
     print(f"bfi: {total - failures} of {total} passed")
     sys.exit(failures > 0)
 

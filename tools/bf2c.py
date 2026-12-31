@@ -24,10 +24,23 @@ static void off_the_tape(void)
     exit(1);
 }
 
+static int read_byte(void)
+{
+    int c = getchar();
+
+    if (c != EOF)
+        return c;
+    if (ferror(stdin)) {
+        fflush(stdout);
+        fputs("cannot read stdin\\n", stderr);
+        exit(1);
+    }
+    return 0;
+}
+
 int main(void)
 {
     long cell = 0;
-    int c;
 
 """
 
@@ -57,7 +70,7 @@ def translate(source):
         elif token == ".":
             statement = "putchar(tape[cell]);"
         elif token == ",":
-            statement = "tape[cell] = (c = getchar()) == EOF ? 0 : c;"
+            statement = "tape[cell] = read_byte();"
         elif token == "[":
             statement = "while (tape[cell]) {"
         else:
