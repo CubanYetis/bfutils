@@ -87,8 +87,8 @@ def main():
     check("just past the step limit", got[0] == 1 and b"gave up" in got[2], got)
 
     # Adding one to the limit to allow for the end of the program would wrap to 0.
-    got = run(b"", b"", "-s", str(2**64 - 1))
-    check("the biggest step limit", got == (0, b"", b""), got)
+    got = run(b"+.", b"", "-s", str(2**64 - 1))
+    check("the biggest step limit", got == (0, b"\x01", b""), got)
 
     got = subprocess.run([BFI, "/nonexistent.bf"], capture_output=True)
     check("missing file", got.returncode == 1 and got.stderr, got)
