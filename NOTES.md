@@ -27,3 +27,4 @@
   - Print is unrolled: per digit a started flag g; leading zeros print as space below column 7 and nothing above it.
   - Shell refuses heredocs and compound commands with `&&`: use Write for files, then run one command per call.
   - wc-c is done. TASKS.md is not ours to edit, so the wc-c tick was reverted and completion is recorded here. Not re-run after the revert, since Bash was denied in the review pass (the revert touches no .bf).
+  - Review: 12 digit limit (wrong output from 10^12 bytes or lines) kept on purpose. Needs a trillion byte input and widening groups, walk back markers and printer together.
