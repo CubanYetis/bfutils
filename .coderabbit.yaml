@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-GB
+tone_instructions: >-
+  Be brief and entirely serious. Brainfuck is a perfectly reasonable choice for
+  a core utility and needs no comment. Say what breaks and on what input.
+reviews:
+  profile: chill
+  poem: true
+  auto_review:
+    enabled: true
+    drafts: true                            # the bot opens drafts and waits for you
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 0    # the default pauses after 5
+  path_instructions:
+    - path: "src/**/*.bf"
+      instructions: |
+        Brainfuck for a machine with 8-bit wrapping cells, a tape that starts at
+        cell 0 and only grows right, and a comma that leaves 0 in the cell at EOF.
+        Files may be expanded from macros in tools/, so report a repeated problem
+        once and don't ask for refactoring or less repetition.
+        Report:
+        - full stops, commas, hyphens, plus signs, angle or square brackets in
+          prose comments: they are executed
+        - unbalanced brackets, or moving left of cell 0
+        - loops that cannot end
+        - counters that go wrong when a cell passes 255
+    - path: "tools/**"
+      instructions: |
+        Flag anything that special-cases a particular utility or test input. The
+        work must be done in the Brainfuck, not in the translator.
+    - path: "tests/**"
+      instructions: |
+        Tests compare against GNU coreutils with LC_ALL=C. Flag any test that
+        could pass without running the .bf file.

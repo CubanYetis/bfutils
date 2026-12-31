@@ -1,0 +1,3 @@
+*.bf     linguist-language=Brainfuck linguist-detectable
+tools/** linguist-vendored
+tests/** linguist-vendored
