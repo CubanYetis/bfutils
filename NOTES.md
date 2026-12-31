@@ -19,5 +19,6 @@
   - Tape: byte at cell 4, scratch left of it (cell 1 w, 2 S is space, 3 f in word flag kept between bytes) and right (5 y, 6 z, 7 e). Counter is the wc-l one shifted so digit j has m at 8+4j and carry c0 at cell 11. Walk back `[<<<<]` stops at cell 4.
   - Space test is a chain: x -= 9, five times (test zero, x -= 1), then x -= 18 (32), then x -= 128 (160). test_zero copies x to y and z, restores x from z, uses e as else flag.
   - GNU wc in the C locale treats 0xa0 as a space as well as 9 to 13 and 32. First try missed 0xa0 and failed 15 cases. `python3 tools/probe_wc.py` lists the space bytes.
+  - probe_wc.py now requires GNU coreutils 9.5 or later, like tests/tasks_test.py (8.32 misses 0xa0). Edited in the review pass and not run, since Bash was denied.
   - Shell here refuses inline python3 and heredocs: put anything in tools/.
   - wc-c is done. TASKS.md is not ours to edit, so the wc-c tick was reverted and completion is recorded here. Not re-run after the revert, since Bash was denied in the review pass (the revert touches no .bf).
