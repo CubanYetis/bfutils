@@ -33,7 +33,10 @@ while pc < len(code):
     c = code[pc]
     if c == "+": tape[ptr] = (tape[ptr] + 1) % 256
     elif c == "-": tape[ptr] = (tape[ptr] - 1) % 256
-    elif c == ">": ptr += 1
+    elif c == ">":
+        ptr += 1
+        if ptr >= len(tape):
+            tape.extend([0] * len(tape))
     elif c == "<":
         ptr -= 1
         if ptr < 0:
