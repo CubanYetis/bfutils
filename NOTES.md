@@ -35,4 +35,5 @@
   - EOF in a line is turned into a newline when reading (t flag, then c = 10).
   - The if/else paths end at different cells on purpose: the next common code is `>` (k) or `<<<` then a walk back that is a no-op from cell 0.
   - The shell refuses `&&`, `;` and awk: one plain command per call. Full check is slow, run it in the background.
+  - trace_bf.py now exits non-zero with a line number on an unmatched `[` or `]`, like tests/bfi.c. Edited in the review pass and not run, since Bash was denied (src/uniq.bf untouched).
   - Debug: `python3 tools/trace_bf.py src/uniq.bf 'a\na\n' 40` is a Python interpreter that prints the pointer per source line and the tape on error. First bug was a loop that did not return to its start cell (count the `<` and `>` of each loop).

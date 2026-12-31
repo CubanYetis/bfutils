@@ -21,8 +21,12 @@ for i, c in enumerate(code):
     if c == "[":
         stack.append(i)
     elif c == "]":
+        if not stack:
+            sys.exit("line %d: ] without a [" % lineof[i])
         j = stack.pop()
         jump[i], jump[j] = j, i
+if stack:
+    sys.exit("line %d: [ without a ]" % lineof[stack[-1]])
 tape, ptr, pc, inp, out = [0] * 4000, 0, 0, 0, []
 prevline, hits = 0, 0
 while pc < len(code):
