@@ -6,6 +6,8 @@ tone_instructions: >-
 reviews:
   profile: chill
   poem: true
+  path_filters:
+    - "!TASKS.md"    # the loop ticks tasks off; there is nothing to review
   auto_review:
     enabled: true
     drafts: true                            # the bot opens drafts and waits for you
