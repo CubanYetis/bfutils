@@ -3,6 +3,7 @@
 Usage: python3 tools/steps_bf.py src/base64.bf 'abc'
 Input is read with Python escapes (\\xff, \\n).
 """
+import re
 import subprocess
 import sys
 
@@ -16,12 +17,13 @@ def ok(n):
     if r.returncode == 0:
         return True
     err = r.stderr.decode("utf-8", errors="replace").strip()
-    if "gave up after" in err:
+    rest = err.removeprefix("bfi: " + prog + ": ")
+    if re.fullmatch(r"line \d+ column \d+: gave up after \d+ steps", rest):
         return False
     sys.exit("bfi failed: " + err)
 
 
-lo, hi = 1, 1
+lo, hi = 0, 1
 while not ok(hi):
     hi *= 2
 while lo < hi:
