@@ -3,13 +3,14 @@
 Groups lines by their comment and prints the biggest groups.
 """
 import collections
+import re
 import sys
 
 total = collections.Counter()
 count = collections.Counter()
 for line in open(sys.argv[1]):
-    comment = line[26:].strip() if len(line) > 26 else line.strip()
-    comment = comment.split(" ")[0] if False else comment
+    parts = re.split(r"\s{2,}", line.strip(), maxsplit=1)
+    comment = parts[-1]
     total[comment] += len(line)
     count[comment] += 1
 print(sum(total.values()), "bytes", sum(count.values()), "lines")

@@ -325,6 +325,10 @@ def main():
     def lenbody():
         move(cell(FBC), [(cell(14, 9), "+")], "block count bit")
     bitloop(lenbody, cell(FMK), R, 32, "length loop")
+    # counter bits 23 to 31 landed in records 32 to 40 of field 14: they
+    # belong to records 0 to 8 of M15, the high length word
+    for j in range(9):
+        move(cell(14, 32 + j), [(cell(15, j), "+")], "high length bit")
     emit([G(F2), S("]")], "end if final")
 
     # --- rounds
