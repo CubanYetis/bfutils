@@ -31,7 +31,14 @@ ORACLES = {
     "base64": ["base64"],
     "uniq": ["uniq"],
     "md5sum": ["md5sum"],
+    "tac": ["tac"],
+    "head": ["head"],
+    "fold": ["fold"],
 }
+
+# The most Brainfuck instructions a task may use, comments not counted. These
+# files also have to fit in 80 columns.
+LIMITS = {"tac": 400, "head": 400, "fold": 3000}
 
 SEED = 20261224
 SPACES = b" \t\n\v\f\r"
@@ -84,6 +91,23 @@ def make_cases():
     # Where base64 pads or starts a new line, and where MD5 needs another block.
     for n in 1, 2, 3, 4, 55, 56, 57, 58, 63, 64, 65, 114, 115, 119, 120, 128:
         cases.append((f"{n} different bytes", bytes(range(33, 33 + n))))
+
+    # Either side of head's 10 lines, with and without the last newline.
+    for n in 9, 10, 11, 12:
+        text = b"".join(b"line %d\n" % i for i in range(1, n + 1))
+        cases += [(f"{n} different lines", text),
+                  (f"{n} different lines, no trailing newline", text[:-1])]
+
+    # Where fold starts a new line: 80 columns, which these move through oddly.
+    for n in 79, 80, 81, 160, 161:
+        cases.append((f"a line {n} wide", b"x" * n + b"\n"))
+    for n in 0, 1, 7, 8, 71, 72, 73, 79, 80:
+        cases.append((f"a tab after {n} columns", b"x" * n + b"\ty\n"))
+    cases += [
+        ("only tabs", b"\t" * 25 + b"\n"),
+        ("backspaces at the edge", b"x" * 80 + b"\b\b\b" + b"y" * 10 + b"\n"),
+        ("a carriage return in a long line", b"x" * 75 + b"\r" + b"y" * 90 + b"\n"),
+    ]
 
     # Where the decimal output gets a digit longer.
     for n in 9, 10, 99, 100, 999, 1000, 9999, 10000, 99999, 100000:
@@ -206,6 +230,17 @@ def test_task(task, cases):
     if os.path.islink(program) or not os.path.isfile(program):
         print(f"FAIL {task}: src/{task}.bf is missing, or isn't an ordinary file")
         return False
+
+    if task in LIMITS:
+        with open(program, "rb") as file:
+            lines = file.read().splitlines()
+        size = sum(line.count(c) for line in lines for c in b"+-<>[],.")
+        if size > LIMITS[task]:
+            print(f"FAIL {task}: {size} instructions, and the limit is {LIMITS[task]}")
+            return False
+        if max(map(len, lines), default=0) > 80:
+            print(f"FAIL {task}: a line is over 80 characters")
+            return False
 
     command = ORACLES[task]
     if command:
