@@ -1,0 +1,37 @@
+#!/bin/sh
+# Runs the Brainfuck version of whatever name this is called by, for instance
+# through the link wrappers/head. Brainfuck only has stdin, so this opens the file.
+#
+# Anything the Brainfuck version can't do goes to the real tool instead: options,
+# several files, tools that print the file's name, and programs not written yet.
+#
+# It interprets the .bf file every time. "make build" would be far quicker, which
+# is rather missing the point.
+# Set BFUTILS=loud to be told which one ran.
+name=$(basename "$0")
+root=$(dirname "$(readlink -f "$0")")/..
+
+real() {
+    [ "$BFUTILS" = loud ] && echo "$name: the real one, because $why" >&2
+    # Not through PATH, in case the wrappers are in it.
+    for dir in /usr/bin /bin; do
+        [ -x "$dir/$name" ] && exec "$dir/$name" "$@"
+    done
+    echo "$name: there is no real one either" >&2
+    exit 127
+}
+
+[ -f "$root/src/$name.bf" ] || { why="there is no src/$name.bf"; real "$@"; }
+[ -x "$root/tests/bfi" ] || { why="tests/bfi isn't built"; real "$@"; }
+for arg in "$@"; do
+    case $arg in -*) why="of the option $arg"; real "$@" ;; esac
+done
+if [ $# -gt 0 ]; then
+    case $name in wc|md5sum) why="it prints the file name"; real "$@" ;; esac
+    [ $# -eq 1 ] || { why="there are $# files"; real "$@"; }
+    [ -f "$1" ] && [ -r "$1" ] || { why="$1 isn't a readable file"; real "$@"; }
+    exec < "$1"
+fi
+[ "$BFUTILS" = loud ] && echo "$name: Brainfuck" >&2
+# The step limit is for the tests. Here it can take as long as it likes.
+exec "$root/tests/bfi" -s 18446744073709551615 "$root/src/$name.bf"
