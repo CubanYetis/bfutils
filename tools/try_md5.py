@@ -9,6 +9,7 @@ import sys
 import time
 
 sizes = [int(a) for a in sys.argv[1:]] or [0, 1, 3, 55, 56, 63, 64, 65, 120]
+failed = False
 for n in sizes:
     data = bytes((i * 7 + 1) % 255 + 1 for i in range(n))
     want = hashlib.md5(data).hexdigest().encode() + b"  -\n"
@@ -16,8 +17,10 @@ for n in sizes:
     r = subprocess.run(["./tests/bfi", "src/md5sum.bf"], input=data,
                        capture_output=True)
     dt = time.time() - t
-    ok = r.stdout == want and not r.stderr
+    ok = r.returncode == 0 and r.stdout == want and not r.stderr
     print(n, "OK" if ok else "FAIL", "%.2fs" % dt)
     if not ok:
+        failed = True
         print("  want", want)
-        print("  got ", r.stdout, r.stderr[:200])
+        print("  got ", r.stdout, r.stderr[:200], "status", r.returncode)
+sys.exit(1 if failed else 0)

@@ -73,6 +73,14 @@ for w in range(4):
     print("h%d" % w, "%08x" % v, "nonbinary", odd)
 print("BC", sum(tape[cell(38, i)] << i for i in range(32)))
 print("GO FF F2 F3", tape[10], tape[11], tape[12], tape[13])
-print("NE jc", tape[cell(16, 0)], tape[cell(16, 3)])
+# The flag NE and the count jc travel from byte to byte. When stopped at a
+# read, p is the c cell of that byte: field 16 + g, record 8 * jb + 1. NE is
+# one record before it and jc two records after it.
+rec, fld = divmod(p - ORG, R)
+if reads == stop and 16 <= fld < 32 and rec % 8 == 1:
+    print("NE jc", tape[cell(fld, rec - 1)], tape[cell(fld, rec + 2)],
+          "(word %d byte %d)" % (fld - 16, rec // 8))
+else:
+    print("NE jc: not stopped at a byte read")
 nz = [(i, tape[i]) for i in range(len(tape)) if tape[i]]
 print("nonzero cells", len(nz))
