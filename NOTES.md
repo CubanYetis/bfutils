@@ -58,3 +58,5 @@
   - Tape: 2 cell nodes from cell 2: m (mark 1) and d (byte minus 10, so newline is 0 and print adds 10 back). Cells 0 and 1 stay zero as the left wall.
   - Read loop ends on EOF. Then from the last mark: walk left with [<<] on d to the previous newline, print forward until m is 0 (clearing m, leaving d = 1 as a trail), walk back over the trail with [<<] to the newline node d = 0, repeat until the wall (m = 0).
   - An unterminated last line prints first with no newline, like GNU tac. make check for tac takes over 2 minutes: run it in the background.
+- head: src/head.bf is written by hand (about 70 instructions, limit 400). Passes 115 of 115 first try.
+  - Tape: cell 0 byte, cell 1 lines left (starts 10), cell 2 newline flag, cell 3 scratch. Per byte: print, subtract 10, flag logic decrements the counter on a newline, copy the counter to test it, read the next byte only if lines are left.
