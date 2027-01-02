@@ -13,4 +13,4 @@ Done from top to bottom, one PR each.
 - [x] md5sum: src/md5sum.bf prints the MD5 of stdin, like md5sum reading stdin. Use a loop over bits and not one long unrolled program, and aim for under 1 MB
 - [x] tac: src/tac.bf prints the lines of stdin last to first, like tac. At most 400 instructions, so write it by hand, with a comment on every line
 - [x] head: src/head.bf prints the first 10 lines of stdin, like head. At most 400 instructions, so write it by hand, with a comment on every line
-- [ ] fold: src/fold.bf breaks lines at 80 columns, like fold, which counts tabs, backspaces and carriage returns as movement. At most 3000 instructions, with a comment on every line
+- [x] fold: src/fold.bf breaks lines at 80 columns, like fold, which counts tabs, backspaces and carriage returns as movement. At most 3000 instructions, with a comment on every line
